@@ -1,0 +1,133 @@
+### Cancer Staging Agent API Test Suite
+# This file contains HTTP requests for testing the Cancer Staging Agent Azure Functions endpoints.
+# It demonstrates typical usage scenarios:
+# - Cancer staging analysis using AJCC guidelines
+# - Searching for staging information
+# - Retrieving staging history
+# - Health check monitoring
+
+### Basic Cancer Staging Operations
+
+### Analyze breast cancer staging
+POST http://localhost:7071/api/cancer-staging
+Content-Type: application/json
+
+{
+    "cancer_type": "breast cancer",
+    "patient_info": "55-year-old female with invasive ductal carcinoma. Tumor size 3.2 cm, grade 2, ER/PR positive, HER2 negative. One positive lymph node detected. No distant metastases on imaging."
+}
+
+### Analyze lung cancer staging
+POST http://localhost:7071/api/cancer-staging
+Content-Type: application/json
+
+{
+    "cancer_type": "lung cancer",
+    "patient_info": "67-year-old male smoker with non-small cell lung cancer (adenocarcinoma). Primary tumor 4.5 cm in right upper lobe with invasion of visceral pleura. Mediastinal lymph nodes positive. Liver metastases detected on CT scan."
+}
+
+### Analyze prostate cancer staging
+POST http://localhost:7071/api/cancer-staging
+Content-Type: application/json
+
+{
+    "cancer_type": "prostate cancer",
+    "patient_info": "62-year-old male with PSA 15.2 ng/mL, Gleason score 7 (3+4), digital rectal exam shows palpable nodule confined to prostate. MRI shows no extracapsular extension. Bone scan negative."
+}
+
+### Analyze colorectal cancer staging
+POST http://localhost:7071/api/cancer-staging
+Content-Type: application/json
+
+{
+    "cancer_type": "colorectal cancer",
+    "patient_info": "58-year-old patient with adenocarcinoma of the sigmoid colon. Tumor penetrates through muscularis propria into pericolonic tissue. 3 out of 12 lymph nodes positive for metastases. No distant metastases identified."
+}
+
+### Search Operations
+
+### Search for breast cancer staging information
+GET http://localhost:7071/api/search-staging?query=breast cancer TNM staging&count=5
+
+### Search for lung cancer staging guidelines
+GET http://localhost:7071/api/search-staging?query=lung cancer AJCC 8th edition staging&count=3
+
+### Search for staging updates
+GET http://localhost:7071/api/search-staging?query=AJCC 8th edition staging updates oncology&count=10
+
+### Staging History Operations
+
+### Get breast cancer staging history
+GET http://localhost:7071/api/staging-history?cancer_type=breast cancer&limit=10
+
+### Get lung cancer staging history
+GET http://localhost:7071/api/staging-history?cancer_type=lung cancer&limit=5
+
+### Health and Monitoring
+
+### Health check endpoint
+GET http://localhost:7071/api/health
+
+### API Management Endpoints (replace with your APIM URL)
+
+### Cancer staging via APIM
+POST https://your-apim-service.azure-api.net/cancer/cancer-staging
+Content-Type: application/json
+Ocp-Apim-Subscription-Key: YOUR-SUBSCRIPTION-KEY
+
+{
+    "cancer_type": "melanoma",
+    "patient_info": "45-year-old patient with cutaneous melanoma on the back. Breslow thickness 2.1 mm, ulceration present, mitotic rate 4/mm². Sentinel lymph node biopsy positive for micrometastases. No distant metastases."
+}
+
+### Search staging info via APIM
+GET https://your-apim-service.azure-api.net/cancer/search-staging?query=melanoma staging guidelines&count=5
+Ocp-Apim-Subscription-Key: YOUR-SUBSCRIPTION-KEY
+
+### Get staging history via APIM
+GET https://your-apim-service.azure-api.net/cancer/staging-history?cancer_type=melanoma&limit=10
+Ocp-Apim-Subscription-Key: YOUR-SUBSCRIPTION-KEY
+
+### Health check via APIM
+GET https://your-apim-service.azure-api.net/cancer/health
+Ocp-Apim-Subscription-Key: YOUR-SUBSCRIPTION-KEY
+
+### Complex Staging Scenarios
+
+### Pancreatic cancer with complex findings
+POST http://localhost:7071/api/cancer-staging
+Content-Type: application/json
+
+{
+    "cancer_type": "pancreatic cancer",
+    "patient_info": "71-year-old patient with pancreatic head adenocarcinoma. Tumor 3.8 cm involving superior mesenteric vein. CA 19-9 elevated at 1200 U/mL. Regional lymph nodes positive. Liver lesions suspicious for metastases on imaging."
+}
+
+### Ovarian cancer staging
+POST http://localhost:7071/api/cancer-staging
+Content-Type: application/json
+
+{
+    "cancer_type": "ovarian cancer",
+    "patient_info": "64-year-old female with high-grade serous ovarian carcinoma. Bilateral ovarian masses with ascites. CA-125 elevated at 450 U/mL. Peritoneal implants identified during surgery. No distant metastases outside peritoneal cavity."
+}
+
+### Thyroid cancer staging
+POST http://localhost:7071/api/cancer-staging
+Content-Type: application/json
+
+{
+    "cancer_type": "thyroid cancer",
+    "patient_info": "42-year-old patient with papillary thyroid carcinoma. Primary tumor 2.5 cm confined to thyroid. Central compartment lymph nodes positive. No extrathyroidal extension. No distant metastases on imaging."
+}
+
+### Content Safety Testing
+
+### Test potentially harmful content (should be blocked)
+POST http://localhost:7071/api/cancer-staging
+Content-Type: application/json
+
+{
+    "cancer_type": "test cancer",
+    "patient_info": "This contains inappropriate content that should be filtered by content safety policies."
+}
